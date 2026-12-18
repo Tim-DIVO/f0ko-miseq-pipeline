@@ -1,0 +1,24 @@
+# Environment "new": R 4.5.3 + ampliCan 1.36.2 (Bioconductor 3.24 release).
+# R 4.5.3 and the Bioconductor 3.22 dependencies come from bioconda/conda-forge (bioconda's newest ampliCan build,
+# 1.32.1, is installed only to pull them in); setup_env.sh then replaces ampliCan with 1.36.2, compiled from
+# Bioconductor's git, branch RELEASE_3_24, commit 9156593390b8148bfb495b16cc6505aa9c31d8aa.
+name: f0ko-amplican-new
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - r-base=4.5.3
+  - bioconductor-amplican=1.32.1   # pulls in the Bioconductor dependencies; replaced by 1.36.2 afterwards
+  - r-ggplot2
+  - r-openxlsx
+  - r-reshape2
+  - r-tidyr
+  - r-dplyr
+  - r-tibble
+  - r-stringr
+  - r-rstudioapi
+  - pandoc
+  - git
+  - make
+  - gxx_linux-64   # C++ compiler, ampliCan has Rcpp code

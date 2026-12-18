@@ -1,0 +1,6 @@
+# bash and R scripts must keep LF line endings, also when checked out on Windows
+*.sh   text eol=lf
+*.R    text eol=lf
+*.yml  text eol=lf
+*.lock text eol=lf
+*.bat  text eol=crlf

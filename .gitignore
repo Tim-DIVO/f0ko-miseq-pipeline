@@ -1,0 +1,5 @@
+# fetched by setup_env.sh (Francois Kroll's repository, pinned commit)
+f0knockout/
+# outputs, if written inside the repository
+out*/
+*.Rhistory

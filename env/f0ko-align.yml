@@ -1,0 +1,18 @@
+# Alignment / filtering / fastq-conversion tools for Francois Kroll's alignFilterBackSingle.command and
+# prepareFastaRef.command (github.com/francoiskroll/f0knockout, folder MiSeq/).
+# bwa / samtools / bedtools: the versions named in the methods text of his MiSeq protocol.
+# picard / jvarkit / java are not named there; picard 2.x still accepts the old REFERENCE= syntax the script uses.
+name: f0ko-align
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - bwa=0.7.17
+  - samtools=1.11
+  - bedtools=2.30.0
+  - picard=2.20.4
+  - jvarkit=2024.08.25
+  - openjdk=22.0.1
+  - gzip
+  - gawk

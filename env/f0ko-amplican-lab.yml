@@ -1,0 +1,25 @@
+# Environment "lab": R 3.6.3 + ampliCan 1.8.2, the versions on the MiSeq lab computer this pipeline was validated against.
+# Bioconda only has ampliCan 1.8.0 for R 3.6, so this env installs 1.8.0 to pull in the matching Bioconductor 3.10
+# dependencies; setup_env.sh then replaces it with 1.8.2 built from the Bioconductor git branch RELEASE_3_10,
+# commit e1a60b34a41290694a6a9ee36aca8e09133386a1 (= version 1.8.2). 1.8.0 -> 1.8.2: off-target finding fix,
+# data.table::melt fix, docs (git log 09d0806..e1a60b3).
+# r-base and r-matrix must be pinned together: Matrix >= 1.3-0 dropped the class "Mnumeric" that bioconda's prebuilt
+# ShortRead 1.44.0 expects, and installing Matrix 1.2-18 later into an existing env makes the solver upgrade R.
+name: f0ko-amplican-lab
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - r-base=3.6.3
+  - bioconductor-amplican=1.8.0
+  - r-matrix=1.2_18
+  - r-ggplot2
+  - r-openxlsx
+  - r-reshape2
+  - r-tidyr
+  - r-dplyr
+  - pandoc
+  - git
+  - make
+  - gxx_linux-64   # C++ compiler to build ampliCan 1.8.2 (it has Rcpp code)
